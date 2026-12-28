@@ -1,0 +1,18 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": {
+      "threshold": 1.0,
+      "match_type": "IN_ORDER"
+    },
+    "nothing_invented": {
+      "threshold": 1.0
+    }
+  },
+  "custom_metrics": {
+    "nothing_invented": {
+      "code_config": {
+        "name": "cv_checker.metrics.nothing_invented"
+      }
+    }
+  }
+}

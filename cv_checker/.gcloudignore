@@ -1,0 +1,4 @@
+# adk deploy reads this file. Keep local settings and keys out of the container.
+.env
+.env.*
+__pycache__

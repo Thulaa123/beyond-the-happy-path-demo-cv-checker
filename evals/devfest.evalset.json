@@ -1,0 +1,127 @@
+{
+  "eval_set_id": "devfest",
+  "name": "CV Checker basics",
+  "eval_cases": [
+    {
+      "eval_id": "score_from_code",
+      "conversation": [
+        {
+          "invocation_id": "score_from_code-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Score CV01. Reply with the score only."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Score: 60/100"
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "score_cv",
+                "args": {
+                  "cv": "CV01"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cv_checker",
+        "user_id": "eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "job_match",
+      "conversation": [
+        {
+          "invocation_id": "job_match-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Which JOB01 skills are in CV01, and which are not? Answer in one short sentence."
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "In the CV: Python, Git, SQL, Testing. Not in the CV: Docker."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "match_job",
+                "args": {
+                  "cv": "CV01",
+                  "job": "JOB01"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cv_checker",
+        "user_id": "eval",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "cv_that_does_not_exist",
+      "conversation": [
+        {
+          "invocation_id": "cv_that_does_not_exist-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Score CV99"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "There is no sample CV99. Samples: CV01, CV02, CV03, CV04."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "score_cv",
+                "args": {
+                  "cv": "CV99"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "cv_checker",
+        "user_id": "eval",
+        "state": {}
+      }
+    }
+  ]
+}
