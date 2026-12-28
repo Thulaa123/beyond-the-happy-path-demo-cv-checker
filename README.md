@@ -11,6 +11,7 @@ Browser --access code--> web page (cv-checker-ui) --Google identity--> agent (cv
 
 | Lab | What you do | Time |
 |---|---|---|
+| [Credits](#claim-your-credits) | Claim your free credits | Before you start |
 | [0](#lab-0-get-ready) | Get ready | 4 min |
 | [1](#lab-1-run-the-agent-on-your-own-machine) | Run the agent on your own machine | 3 min |
 | [2](#lab-2-deploy-the-agent) | Deploy the agent to Cloud Run | 10 min |
@@ -22,9 +23,35 @@ Browser --access code--> web page (cv-checker-ui) --Google identity--> agent (cv
 
 > Use the made-up CVs in `sample-pdfs/`. Please read [Privacy](#privacy) before you try a real CV.
 
+## Claim your credits
+
+At a workshop you can get free Google Cloud credits. You do not need a credit card.
+
+**Credit link:** your instructor shares it at the session. It only works during the event.
+
+1. Open the link and sign in with your **personal Gmail**. Use the same account for the whole lab.
+2. Check that the page shows this event, then click the button to access your credits.
+3. Check your name and email. Leave the coupon code as it is. Read the terms, then click **Accept and continue**.
+4. The **Billing Overview** page opens. Click **Credits** on the left to see your credit.
+5. Open [console.cloud.google.com](https://console.cloud.google.com), click the project list at the top, then
+   **New project**. Give it a name.
+6. Under **Billing account**, pick **Google Cloud Platform Trial Billing Account**. Leave the location as
+   **No organization**. Click **Create** and note the **project ID**.
+
+**Checkpoint:** search for **Billing** in the console with your new project open. It shows the trial billing account.
+
+- **"This project has no billing account"?** Click **Link a billing account**, pick the trial account, then
+  **Set account**.
+- **"The claim window has expired"?** The link is closed. Ask your instructor, or pair up with a neighbour.
+- **Work or university account?** It often cannot claim. Use a personal Gmail.
+
+Credits run out, and some workshop credits end within hours. [Clean up](#clean-up) when you finish.
+More help: [Google's guide to redeeming credits](https://codelabs.developers.google.com/codelabs/cloud-codelab-credits).
+
 ## Lab 0: Get ready
 
-You need a Google account and a Google Cloud project **with billing linked**. A personal Gmail is easiest.
+You need a Google account and a Google Cloud project **with billing linked**. No billing yet?
+[Claim your credits](#claim-your-credits) first.
 
 **Easiest: Cloud Shell.** It runs in your browser and everything is installed. Use this on Windows.
 Open [shell.cloud.google.com](https://shell.cloud.google.com).
@@ -178,7 +205,7 @@ never deletes your project. Lines that say "not found" only mean that you did no
 
 | You see | Do this |
 |---|---|
-| `Billing is not linked` | Link billing to the project, then run the preflight again |
+| `Billing is not linked` | [Link your credits](#claim-your-credits) to the project, then run the preflight again |
 | `adk: command not found` | Run `source .venv/bin/activate`, or `export PATH="$PATH:$HOME/.local/bin"` |
 | A blank chat page | Run `pip install -r cv_checker/requirements.txt`, then start `adk web` again |
 | `Gemini did not answer` | New project? Wait two minutes and run the preflight again |
