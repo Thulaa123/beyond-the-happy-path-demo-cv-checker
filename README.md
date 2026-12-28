@@ -53,37 +53,86 @@ More help: [Google's guide to redeeming credits](https://codelabs.developers.goo
 You need a Google account and a Google Cloud project **with billing linked**. No billing yet?
 [Claim your credits](#claim-your-credits) first.
 
-**Easiest: Cloud Shell.** It runs in your browser and everything is installed. Use this on Windows.
-Open [shell.cloud.google.com](https://shell.cloud.google.com).
+Choose **one** path: [A. Cloud Shell](#path-a-cloud-shell-in-your-browser) (easiest, and the one for Windows) or
+[B. your own Mac or Linux computer](#path-b-your-own-mac-or-linux-computer).
 
-**On your own Mac or Linux laptop:** install [Python 3.10 or newer](https://www.python.org/downloads/) and the
-[gcloud CLI](https://cloud.google.com/sdk/docs/install), then sign in with both commands:
+### Path A: Cloud Shell, in your browser
+
+Nothing to install, and you are already signed in.
+
+1. Open [shell.cloud.google.com](https://shell.cloud.google.com). If it asks, click **Authorize**.
+
+2. Cloud Shell often does not know your project yet. List your projects:
+
+   ```bash
+   gcloud projects list
+   ```
+
+   Copy the ID from the **PROJECT_ID** column. Do not use the name or the number.
+
+3. Set it. Replace `YOUR_PROJECT_ID` with the ID you copied:
+
+   ```bash
+   export REGION=asia-south1 PROJECT=YOUR_PROJECT_ID
+   gcloud config set project $PROJECT
+   ```
+
+   Your project ID now shows in brackets at the start of the line: `you@cloudshell:~ (your-project-id)$`
+
+4. Get the code and run the setup script:
+
+   ```bash
+   git clone https://github.com/Thulaa123/beyond-the-happy-path-demo-cv-checker.git
+   cd beyond-the-happy-path-demo-cv-checker
+   python3 -m venv .venv && source .venv/bin/activate
+   ./scripts/00-preflight.sh
+   ```
+
+**New tab, or Cloud Shell disconnected?** It forgets your project. Do this again:
 
 ```bash
-gcloud auth login                         # lets you run gcloud commands
-gcloud auth application-default login     # lets the code on your laptop use Gemini
+cd ~/beyond-the-happy-path-demo-cv-checker && source .venv/bin/activate
+export REGION=asia-south1 PROJECT=YOUR_PROJECT_ID
+gcloud config set project $PROJECT
 ```
 
-Then, in both cases:
+### Path B: your own Mac or Linux computer
 
-```bash
-git clone https://github.com/Thulaa123/beyond-the-happy-path-demo-cv-checker.git
-cd beyond-the-happy-path-demo-cv-checker
+1. Install [Python 3.10 or newer](https://www.python.org/downloads/) and the
+   [gcloud CLI](https://cloud.google.com/sdk/docs/install).
 
-python3 -m venv .venv && source .venv/bin/activate
-gcloud config set project YOUR_PROJECT_ID
-export REGION=asia-south1
-export PROJECT=$(gcloud config get-value project)
+2. Sign in. You need both commands:
 
-./scripts/00-preflight.sh
-```
+   ```bash
+   gcloud auth login                         # lets you run gcloud commands
+   gcloud auth application-default login     # lets the code on your computer use Gemini
+   ```
+
+3. Find your project ID, then set it. Replace `YOUR_PROJECT_ID`:
+
+   ```bash
+   gcloud projects list                      # copy the ID from the PROJECT_ID column
+   export REGION=asia-south1 PROJECT=YOUR_PROJECT_ID
+   gcloud config set project $PROJECT
+   ```
+
+4. Get the code and run the setup script:
+
+   ```bash
+   git clone https://github.com/Thulaa123/beyond-the-happy-path-demo-cv-checker.git
+   cd beyond-the-happy-path-demo-cv-checker
+   python3 -m venv .venv && source .venv/bin/activate
+   ./scripts/00-preflight.sh
+   ```
+
+**New terminal?** Go into the folder, then run `source .venv/bin/activate` and the `export` line again.
+
+### Both paths
 
 The script turns on the APIs, creates a service account for the agent, installs the packages and tests Gemini.
 
 **Checkpoint:** the last line says `All green. You are ready.` If you see a red `STOP`, do what the line under
 it says and run the script again.
-
-New terminal? Go back into the folder, then run the `source` line and the two `export` lines again.
 
 ## Lab 1: Run the agent on your own machine
 
@@ -205,6 +254,7 @@ never deletes your project. Lines that say "not found" only mean that you did no
 
 | You see | Do this |
 |---|---|
+| `No project selected`, or an empty project ID | Run `gcloud projects list`, copy the ID, then set it as in [Lab 0](#lab-0-get-ready) |
 | `Billing is not linked` | [Link your credits](#claim-your-credits) to the project, then run the preflight again |
 | `adk: command not found` | Run `source .venv/bin/activate`, or `export PATH="$PATH:$HOME/.local/bin"` |
 | A blank chat page | Run `pip install -r cv_checker/requirements.txt`, then start `adk web` again |

@@ -4,7 +4,12 @@ set -uo pipefail
 source "$(dirname "$0")/env.sh"
 echo "Project: ${PROJECT:-none}   Region: $REGION   Model: $MODEL"
 
-[ -n "$PROJECT" ] || fail "No project selected" "Run: gcloud config set project YOUR_PROJECT_ID"
+if [ -z "$PROJECT" ] || [ "$PROJECT" = "(unset)" ] || [ "$PROJECT" = "YOUR_PROJECT_ID" ]; then
+  echo; echo "Your projects:"; gcloud projects list --format='table(projectId, name)' 2>/dev/null
+  echo; fail "No project selected" "Copy an ID from the list, then run: export PROJECT=THE_ID && gcloud config set project \$PROJECT"
+fi
+CURRENT=$(gcloud config get-value project 2>/dev/null)
+[ "$CURRENT" = "$PROJECT" ] || gcloud config set project "$PROJECT" --quiet >/dev/null 2>&1
 NUMBER=$(gcloud projects describe "$PROJECT" --format='value(projectNumber)' 2>/dev/null) \
   || fail "Cannot read project $PROJECT" "Check the ID, and that you are signed in as its owner."
 ok "project found"
