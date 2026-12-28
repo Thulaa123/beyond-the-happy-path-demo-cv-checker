@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Lab 2. Deploys the agent. CV text stays out of the traces.
-# WITH_UI=1 ./scripts/01-deploy.sh also deploys the chat page. Open it with ./scripts/open.sh
+# Lab 2. Deploys the agent, private. CV text stays out of the traces.
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 adk deploy cloud_run \
@@ -9,7 +8,6 @@ adk deploy cloud_run \
   --env GOOGLE_CLOUD_LOCATION=global \
   --env MODEL="$MODEL" \
   --env ADK_CAPTURE_MESSAGE_CONTENT_IN_SPANS=false \
-  ${WITH_UI:+--with_ui} \
   ${FAKE_DELAY_SECONDS:+--env FAKE_DELAY_SECONDS="$FAKE_DELAY_SECONDS"} \
   cv_checker -- \
   --no-allow-unauthenticated \

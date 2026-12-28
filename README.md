@@ -55,9 +55,35 @@ python3 scripts/load.py --concurrency 5 --requests 20
 ./scripts/99-cleanup.sh                   # deletes what you made
 ```
 
-Want the chat page too? Deploy with `WITH_UI=1 ./scripts/01-deploy.sh`, then run `./scripts/open.sh`.
-The page stays private and opens with your own Google login. It is ADK's developer page, so use it for
-learning, not as a public website.
+The first agent you deploy is private. Opening its link in a browser shows "Forbidden", and that is right.
+
+## Give it a web page
+
+You deploy a page as a second Cloud Run service, then you connect the two yourself.
+
+```bash
+./scripts/02-deploy-ui.sh                 # builds and deploys the page, takes a few minutes
+```
+
+1. Open the private link that the script prints. It works in any browser, also on your phone.
+2. The page says **Not connected yet**. Your agent does not know this page, so it says no.
+3. Copy the command from the page and run it in your terminal. It gives the page one permission: to call
+   your agent.
+4. Watch the page. It turns green by itself, often within a minute or two.
+5. Drop in a CV from `sample-pdfs/`.
+
+Stuck? `./scripts/03-connect-ui.sh` runs the same command for you.
+
+```
+Browser --access code--> page (cv-checker-ui) --Google identity--> agent (cv-checker) --> Gemini
+```
+
+Everyone can load the page, but only someone with the access code can use it. The agent stays private. The
+page stops after 200 questions, to protect your credits. Run the script again for a new code. If your
+organisation blocks public services, the script fails at the last step: ask your admin, or use `ask.sh`.
+
+A shared code is fine for a workshop. For real users, put a real sign-in in front of it, for example
+[Identity-Aware Proxy](https://docs.cloud.google.com/run/docs/securing/identity-aware-proxy-cloud-run).
 
 ## How the score works
 
@@ -98,7 +124,7 @@ person is. It cannot see the design. Ask your university's career office for a h
 The fake model follows fixed rules. No login and no cost. The scores are real, the advice is not.
 
 ```bash
-pip install pytest
+pip install pytest -r ui/requirements.txt
 export MODEL=fake
 adk web --port 8080 .
 ```
@@ -113,6 +139,7 @@ export MODEL=fake AGENT_URL=http://localhost:8080
 ./scripts/eval.sh
 ./scripts/two-instances.sh                # why sessions get lost on a second instance
 python -m pytest tests
+python ui/app.py                          # the web page, open http://localhost:8090
 ```
 
 ## What happens when you deploy
@@ -136,6 +163,7 @@ The deployed agent uses no API key. `cv_checker/.env` is for your own computer o
 | `cv_checker/samples.json`, `sample-pdfs/` | Made-up CVs and jobs |
 | `cv_checker/fake_model.py` | The free pretend model |
 | `cv_checker/metrics.py` | Our own check: did it make up a result or a score? |
+| `ui/` | The web page: `app.py` passes questions to the agent, `index.html` is what you see |
 | `evals/`, `scripts/`, `tests/` | Test questions, one script per step, unit tests |
 
 ## For the instructor: bigger load test
