@@ -27,25 +27,26 @@ Browser --access code--> web page (cv-checker-ui) --Google identity--> agent (cv
 
 At a workshop you can get free Google Cloud credits. You do not need a credit card.
 
-**Credit link:** your instructor shares it at the session. It only works during the event.
+**Credit link:** [g.dev/credits/gdg-sri-lanka-road-to-devfest-jaffna](https://g.dev/credits/gdg-sri-lanka-road-to-devfest-jaffna)
+
+It is for **Road to DevFest 2026: University of Jaffna Edition** and only works while the claim window is open.
 
 1. Open the link and sign in with your **personal Gmail**. Use the same account for the whole lab.
-2. Check that the page shows this event, then click the button to access your credits.
-3. Check your name and email. Leave the coupon code as it is. Read the terms, then click **Accept and continue**.
-4. The **Billing Overview** page opens. Click **Credits** on the left to see your credit.
-5. Open [console.cloud.google.com](https://console.cloud.google.com), click the project list at the top, then
-   **New project**. Give it a name.
-6. Under **Billing account**, pick **Google Cloud Platform Trial Billing Account**. Leave the location as
-   **No organization**. Click **Create** and note the **project ID**.
+2. Check that the page shows the event name above. Read the terms, then click **Claim Credits**.
+3. On the same page, go to step 2 and click **Create Project**.
+4. Note your **project ID**. You need it in Lab 0. You can always find it again with `gcloud projects list`.
 
-**Checkpoint:** search for **Billing** in the console with your new project open. It shows the trial billing account.
+**Checkpoint:** open [Billing](https://console.cloud.google.com/billing/projects) in the console. Your project is in
+the list with a billing account next to it.
 
-- **"This project has no billing account"?** Click **Link a billing account**, pick the trial account, then
-  **Set account**.
+- **Billing is disabled for your project?** Click the three dots next to it, then **Change billing**, and pick the
+  billing account with your credits.
+- **Is the "Create Project" button grey?** Claim your credits first.
 - **"The claim window has expired"?** The link is closed. Ask your instructor, or pair up with a neighbour.
 - **Work or university account?** It often cannot claim. Use a personal Gmail.
 
-Credits run out, and some workshop credits end within hours. [Clean up](#clean-up) when you finish.
+The credits sit in a temporary billing account. It closes by itself when the credits are used up or expire.
+[Clean up](#clean-up) when you finish.
 More help: [Google's guide to redeeming credits](https://codelabs.developers.google.com/codelabs/cloud-codelab-credits).
 
 ## Lab 0: Get ready
